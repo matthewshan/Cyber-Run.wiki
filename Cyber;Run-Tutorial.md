@@ -75,3 +75,16 @@ public class Player : MonoBehaviour
 ### Adding Obstacles
 We now have a player able to jump a bit and fall with gravity, but that alone is a pretty boring game. Let's make it more interesting by adding obstacles and enemies to dodge. If you are using our assets, the obstacles will be composed from the building and the enemy will be an animation composed of the three mine images.
 
+12) First, we need to stop the player from going off the top or bottom of the screen. For this, we can add two edge collider components to the Background object. Place them along the top and bottom edges of the screen. *Since our player object has a rigidbody component already, simply creating these colliders is enough to make the top and bottom edges of the screen impassable to the player, so we do not need to make a script to control the interaction of the edge of screen colliders and the player. By choosing not to make any special behavior for the colliders at the top and bottom of the screen, the player will not take damage from hitting the ground, but for our purposes, that is fine. A player who tries to simply sit at the bottom of the screen will eventually be killed by the obstacles we are about to implement, regardless of whether or not contact with the ground hurts the player directly.*
+
+13) Next, let’s start creating our obstacles. 
+
+    * First, we need to set up a building. Drag the building asset into the scene editor. Select it, then in the Inspector, click to add an Edge Collider 2D component. *This will create a line used for collision detection.* 
+
+    * Click and drag the ends of the lines to position them in the bottom left and right corners of the building, then click and drag points along the center of the line to create points in the path the edge follows. We want to match the building closely, but it is not critical to match every detail. 
+
+    * Simply having the edge trace the main structure of the building’s left, top, and right side will do. *We do not need to worry about covering the bottom of the building with the collider, because the player will never touch the bottoms of the buildings anyway.* 
+
+    * Next, at the top of the Inspector pane, select the Tags option and choose to add a new one. Name the new tag Enemy. This will be used later to manage collisions. 
+
+    * Finally, make sure you check the Is Trigger box of the edge collider 2D component. *This will stop the buildings from acting like solid walls to the player, so they will be able to pass through if they take damage and survive.*
