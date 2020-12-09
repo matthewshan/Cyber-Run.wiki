@@ -71,3 +71,7 @@ public class Player : MonoBehaviour
     }
 }
 ```
+
+### Adding Obstacles
+We now have a player able to jump a bit and fall with gravity, but that alone is a pretty boring game. Let's make it more interesting by adding obstacles and enemies to dodge. If you are using our assets, the obstacles will be composed from the building and the enemy will be an animation composed of the three mine images.
+
