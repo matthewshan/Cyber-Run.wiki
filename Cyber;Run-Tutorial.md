@@ -87,4 +87,4 @@ We now have a player able to jump a bit and fall with gravity, but that alone is
 
     * Next, at the top of the Inspector pane, select the Tags option and choose to add a new one. Name the new tag Enemy. This will be used later to manage collisions. 
 
-    * Finally, make sure you check the Is Trigger box of the edge collider 2D component. *This will stop the buildings from acting like solid walls to the player, so they will be able to pass through if they take damage and survive.*
+    * Finally, **make sure you check the Is Trigger box of the edge collider 2D component.** *This will stop the buildings from acting like solid walls to the player, so they will be able to pass through if they take damage and survive.*
