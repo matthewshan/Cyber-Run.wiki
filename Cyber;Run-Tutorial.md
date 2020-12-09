@@ -77,14 +77,44 @@ We now have a player able to jump a bit and fall with gravity, but that alone is
 
 12) First, we need to stop the player from going off the top or bottom of the screen. For this, we can add two edge collider components to the Background object. Place them along the top and bottom edges of the screen. *Since our player object has a rigidbody component already, simply creating these colliders is enough to make the top and bottom edges of the screen impassable to the player, so we do not need to make a script to control the interaction of the edge of screen colliders and the player. By choosing not to make any special behavior for the colliders at the top and bottom of the screen, the player will not take damage from hitting the ground, but for our purposes, that is fine. A player who tries to simply sit at the bottom of the screen will eventually be killed by the obstacles we are about to implement, regardless of whether or not contact with the ground hurts the player directly.*
 
-13) Next, let’s start creating our obstacles. 
+13) Next, let’s start creating our obstacles. To do so, it will be easiest to set up a building object first, then build the obstacle out of a pair of buildings.
 
-    * First, we need to set up a building. Drag the building asset into the scene editor. Select it, then in the Inspector, click to add an Edge Collider 2D component. *This will create a line used for collision detection.* 
+    * First, we need to set up a building. Drag the building asset into the scene editor. Select it, then in the Inspector, click to add an Edge Collider 2D component. This will create a line used for collision detection.
 
-    * Click and drag the ends of the lines to position them in the bottom left and right corners of the building, then click and drag points along the center of the line to create points in the path the edge follows. We want to match the building closely, but it is not critical to match every detail. 
-
-    * Simply having the edge trace the main structure of the building’s left, top, and right side will do. *We do not need to worry about covering the bottom of the building with the collider, because the player will never touch the bottoms of the buildings anyway.* 
+    * Click and drag the ends of the lines to position them in the bottom left and right corners of the building, then click and drag points along the center of the line to create points in the path the edge follows. We want to match the building closely, but it is not critical to match every detail. Simply having the edge trace the main structure of the building’s left, top, and right side will do. *We do not need to worry about covering the bottom of the building with the collider, because the player will never touch the bottoms of the buildings anyway.* 
 
     * Next, at the top of the Inspector pane, select the Tags option and choose to add a new one. Name the new tag Enemy. This will be used later to manage collisions. 
 
-    * Finally, **make sure you check the Is Trigger box of the edge collider 2D component.** *This will stop the buildings from acting like solid walls to the player, so they will be able to pass through if they take damage and survive.*
+    * Finally, **make sure you check the Is Trigger box of the edge collider 2D component.** This will stop the buildings from acting like solid walls to the player, so they will be able to pass through if they take damage and survive.
+
+14) Now that we have a building with a collider, we want to make a prefab object out of it. This will allow us to easily duplicate it later. To make the building into a prefab, simply click and drag the building object in the SampleScene’s hierarchy down to the assets window at the bottom of the screen. This will prompt you for a name and location to save the new prefab. We will call ours “building” and save it in the root of our assets folder, but you can choose any name and location you want.
+
+15) We now have a building object, but we want our obstacles to be pairs of buildings to mimic the pipe structure of Flappy Bird. Thankfully, with our new building prefab, creating this is quite easy. 
+    * First create a new object called Obstacle. Under Hierarchy, right click the scene and select Create Empty. Set its transform position values to 0. Then, drag the building prefab from the Assets window into the obstacle object in the hierarchy window. Do this again. This will create two buildings linked under the same obstacle we can manipulate together. 
+
+16) We have most of what we need for the obstacle, but we still need to reposition the buildings to give a gap for the player to fit through. Select one of the two buildings and change the transform component’s y-value until it is above the first building, then change the rotation’s x and y values to 180. We want the player to be able to fit between the buildings, so make sure to change the y-value of the top building to make the gap between them an appropriate size. The gap should be around 1.5-2 times the height of the player, since the player falls constantly and needs space to fall and jump while passing through the gap.
+
+17) We’re almost done with the work of building the obstacle! Now we need a way to track that the player has passed by the obstacle. To implement this, we need to create another edge collider 2D object under the obstacle object. We’ll call this new collider “Gap”. Position the ends of the gap collider so that one end of the line is at the bottom right corner of the bottom building, and position the other end at the top right corner of the top building. This way, no matter where along the obstacle the player is, as they move past the obstacle, they will hit this Gap collider. Add a tag in the same way we did for the Building object. Call this tag Score. Lastly, since we don’t want to stop the player when they hit our Gap collider, **make sure you check the Is Trigger box of the Gap collider.**
+
+18) Let's get the obstacles moving. Add a script to the Obstacle object using the Add Component button in the Inspector. Double-click the new script, and paste in the below code. This will allow the obstacles to move at a rate defined by the speed variable. Save the script and close it. You can now press the Play button at the top of the screen and watch the obstacle move across the screen from left to right. *Feel free to adjust the speed variable, which should appear as a value in the script component of the obstacle, to whatever you think is appropriate for the player to deal with. Remember that they will have to maneuver through many obstacles in succession, with limited warning on the location of the next gap, so don’t make them move too quickly, but we also want the player to have a challenge, so don’t make them move too slowly. It will be easier to judge what speed you want to use once we have obstacles spawning infinitely, so after we create our obstacle spawner, you may want to mess around with the speed value a bit to figure out what speed you think is appropriate.* **Make sure the transform position values of the obstacle are all set to 0, otherwise we’ll run into some weird spawning placement later.**
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Obstacle : MonoBehaviour
+{
+    public int speed = 1;
+    // Start is called before the first frame update
+    void Start()
+    {
+   
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        transform.position += Vector3.left * speed * Time.deltaTime; //Go left by the amount of speed and time passed
+    }
+}
+```
