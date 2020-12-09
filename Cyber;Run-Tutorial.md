@@ -15,3 +15,11 @@ Lastly, if you’re following along with us to make our Cyber Run game, you can 
 Once you have Unity Version 2019.4.16f1, its accompanying Android Build Support module, Android Studio, and your chosen assets for the game, you’re ready to begin making your game!
 
 ## Step-By-Step Instructions
+### Create the Project
+1) Select New project
+
+2) Selected 2D. Then give your project the desired name and saved location 
+
+3) You will now see a blank screen. First, let’s change the project type to Android. Go to File→ Build Settings. Click on the Android symbol under the Platforms window, then click the Switch Platform button. A loading bar will appear as the project switches over. Wait for it to finish. This may take around 5 minutes.
+
+4) Let’s add some assets. First click on the Project Tab. Then right click on the assets and create a new folder called images. If you are following our tutorial exactly, drag all the images we provide (found [here](https://drive.google.com/drive/folders/18XYonYPLZ31FxQgWJrP2OntQJVdxiyQn?usp=sharing)) into this folder.
