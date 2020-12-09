@@ -121,3 +121,8 @@ public class Obstacle : MonoBehaviour
 
 19) *We’re finally done making our Obstacle! Now that we have it put together, we want to make a prefab of it. This will allow us to spawn them at will later on.* Click on the Obstacle in the scene hierarchy, drag it down to the Assets window, give it a name, and save it. We chose to name ours “Obstacle” and save it in the root of our Assets folder, but as with the Building prefab, you can name the obstacle whatever you want and save it wherever you want. 
     * *For organization purposes, we recommend keeping all the prefabs we create in this tutorial in the same location.*
+
+### Adding Enemies
+We now have a basic, Flappy Bird-esque obstacle to throw at the player, but let’s make things more interesting by adding an enemy that spawns at random and moves up and down. Much of the process of making this will be similar to what we’ve seen before.
+
+20) Start by selecting some images to use as frames in your animation. We have chosen to make our enemies floating mines that move around. Select all the images you want to use in the animation for the mine and drag them into the scene. This will prompt you for a name and location to save the animation. Again, the exact values of these don’t matter, but to be consistent, we will save it in the Assets folder and call the animation “mineAnimation.” Name the resulting object “mine” as well, and set its tag to Enemy.
