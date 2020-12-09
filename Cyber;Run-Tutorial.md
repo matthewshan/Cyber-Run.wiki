@@ -118,3 +118,6 @@ public class Obstacle : MonoBehaviour
     }
 }
 ```
+
+19) *We’re finally done making our Obstacle! Now that we have it put together, we want to make a prefab of it. This will allow us to spawn them at will later on.* Click on the Obstacle in the scene hierarchy, drag it down to the Assets window, give it a name, and save it. We chose to name ours “Obstacle” and save it in the root of our Assets folder, but as with the Building prefab, you can name the obstacle whatever you want and save it wherever you want. 
+    * *For organization purposes, we recommend keeping all the prefabs we create in this tutorial in the same location.*
