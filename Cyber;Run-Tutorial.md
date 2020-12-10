@@ -3,6 +3,7 @@ For this Android programming tutorial, we will be learning how to create a game 
 
 Our Cyber Run game will differ from Flappy Bird in two main ways. First, we will have a lives system. Any time the player bumps into an obstacle, they will lose 1 life, but be able to continue playing so long as they have at least 1 life left. After passing through 10 obstacle sets safely, the player will regain 1 life, up to the starting life count of 3. Each time they gain health this way, the number of obstacle sets the player needs to pass through safely in order to regain health will increase by 5. This change will make it easier to get a high score, while rewarding consistent, skilled play by allowing the player to continue longer. It also allows the player to make some mistakes without instantly losing all their points. Second, unlike the original Flappy Bird, we will implement our game in a landscape format. This makes it easier to see obstacles coming and navigate a path, making the game easier overall.
 
+
 ## Getting Started
 Throughout this tutorial, we will use Unity and Android in the development of our app. Any version of Unity that supports Android development will work, but we have chosen to use Unity Version 2019.4.16f1, a version that released recently and will be receiving long-term support.
 
@@ -13,6 +14,7 @@ As for Android Studio, we don’t need any fancy add-ons, so simply install it a
 Lastly, if you’re following along with us to make our Cyber Run game, you can download the assets we used from our Github repository’s Assets folder. We have assets for the buildings the player must dodge between, a background screen, and multiple sprites for a ship for the player to control so we can have some animation on it, all created by us in a retro synth-wave style. Go ahead and download any or all of these assets to use for this tutorial, or you can create your own assets. If you choose to create your own assets, you’ll want to make sure you have a tall, thin sprite for a pipe-style obstacle, some sort of background image to make the game look nicer, and a small sprite for the player character. 
 
 Once you have Unity Version 2019.4.16f1, its accompanying Android Build Support module, Android Studio, and your chosen assets for the game, you’re ready to begin making your game!
+
 
 ## Step-By-Step Instructions
 ### Creating the Project
