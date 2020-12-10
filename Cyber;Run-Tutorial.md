@@ -30,7 +30,7 @@ Once you have Unity Version 2019.4.16f1, its accompanying Android Build Support 
 ### Building the Scene
 Now that we've got the project set up, let's add our background and move our camera.
 
-5) Lets first add our background. Grab the new Background1 asset and move it to the scene editor. 
+5) Lets first add our background. Grab the new Background1 asset and move it to the scene editor. [Step 5 Image](Images/scene-area.png)
 
 6) Now go to the game tab, and resize it to 2960x1440 Landscape (2960x1440). This will account for the largest screen sizes
 
