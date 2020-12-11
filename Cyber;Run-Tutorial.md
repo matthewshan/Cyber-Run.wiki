@@ -47,9 +47,10 @@ Now that we've got the project set up, let's add our background and move our cam
 ### Adding the Player
 With our background in place, let's add the player. Remember that our asset for this is the set of 3 ship frames.
 
-8) Let’s add some animation to our ship. Select all three ship assets by clicking the first one, then holding shift and clicking the third one to select all the assets between them. With all three selected, drag them into the scene editor. A window will appear asking you to save the animation. Name it “player animation” and save it. We decided to save it in a new folder called “Animations” off of our root Assets folder, but you can save it wherever you want.
+8)  Let’s add some animation to our ship. Select all three ship assets by clicking the first one, then holding shift and clicking the third one to select all the assets between them. With all three selected, drag them into the scene editor. A window will appear asking you to save the animation. Name it “player animation” and save it. We decided to save it in a new folder called “Animations” off of our root Assets folder, but you can save it wherever you want.
 
-9) Now that we have our player ship, let’s scale it correctly. Select the ship(3) item from the hierarchy, and rename it to “player” to make sure you know what it is in the future. Then, in the Inspector window on the right, change the all three Scale values in the Transformation component to 0.35. This makes the ship small enough to fit through the gaps we have in mind.
+9) Now that we have our player ship, let’s scale it correctly. Select the ship(3) item from the hierarchy, and rename it to “player” to make sure you know what it is in the future. Then, in the Inspector window on the right, change the all three Scale values in the Transformation component to 0.35. This makes the ship small enough to fit through the gaps we have in mind. 
+![Step 9 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/downscale-player.png)
 
 10) With our player now appearing and animating, we need to make it able to experience physics. To do so, we can add two components to the player: a 2D rigid body and a capsule collider. Both can be added via the Add Component button on the Inspector. For the capsule collider, make sure to set the capsule to be horizontal. Rescale the gravity option on the rigid body to 1.0, and edit the collider to fit the ship as best as you can. 
 
