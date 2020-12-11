@@ -112,7 +112,7 @@ We now have a player able to jump a bit and fall with gravity, but that alone is
 ![Step 14 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/building-prefab.png)
 
 15) We now have a building object, but we want our obstacles to be pairs of buildings to mimic the pipe structure of Flappy Bird. Thankfully, with our new building prefab, creating this is quite easy.  
-First create a new object called Obstacle. Under Hierarchy, right click the scene and select Create Empty. Set its transform position values to 0. Then, drag the building prefab from the Assets window into the obstacle object in the hierarchy window. Do this again. This will create two buildings linked under the same obstacle we can manipulate together. 
+  First create a new object called Obstacle. Under Hierarchy, right click the scene and select Create Empty. Set its transform position values to 0. Then, drag the building prefab from the Assets window into the obstacle object in the hierarchy window. Do this again. This will create two buildings linked under the same obstacle we can manipulate together. 
 
 
 16) We have most of what we need for the obstacle, but we still need to reposition the buildings to give a gap for the player to fit through. Select one of the two buildings and change the transform component’s y-value until it is above the first building, then change the rotation’s x and y values to 180. We want the player to be able to fit between the buildings, so make sure to change the y-value of the top building to make the gap between them an appropriate size. The gap should be around 1.5-2 times the height of the player, since the player falls constantly and needs space to fall and jump while passing through the gap.
