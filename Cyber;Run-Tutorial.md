@@ -355,7 +355,114 @@ public class Player : MonoBehaviour
 ![Step 25 - Canvas](https://github.com/matthewshan/Cyber-Run/blob/main/Images/canvas.png)
 
 26) Next, add three Text UI Elements by right-clicking Canvas, hovering over the UI Element option, and selecting text. Name one Health, one Score, and the last Regen. Let’s start by setting up the score object. Set its text color to White in the Inspector, then drag it to the top of the canvas, using the automatic guidelines to center it. Do the same for the Health indicator, except put it at the top left, and make its text yellow. Repeat again on the Progress object, but set its text to be blue and place it below the Health text. Set the text of Score to be centered, and set the font to be the one we downloaded earlier. (See image below)  
-![Step 27](https://github.com/matthewshan/Cyber-Run/blob/main/Images/score-text.png)
+![Step 26](https://github.com/matthewshan/Cyber-Run/blob/main/Images/score-text.png)
 
 27) Now we need to choose a font for the text. For this, we have found a font on dafont.com. [This link](https://www.dafont.com/vcr-osd-mono.font) will take you to the page to download the font we have selected, but you can use any font you like in your game. Place it in your Assets folder, and drag it into the font window of each text element.
 
+28) Let’s set up the script for the Score text element. Add a script component, and paste the following code into the script. Then drag the player from the scene hierarchy into the script component’s player value in the Inspector. (See image in step 26)
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ScoreText : MonoBehaviour
+{
+    public Player player;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        GetComponent<UnityEngine.UI.Text>().text = "\tScore:" + player.score.ToString();
+    }
+}
+```
+
+29) We now need to set up the health script too. Add a script component, and paste the following code into the script. Then drag the player from the scene hierarchy into the script component’s player value in the Inspector. (See image in step 26)  
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class HealthText : MonoBehaviour
+{
+    public Player player;
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        GetComponent<UnityEngine.UI.Text>().text = "\tHealth:" + player.health.ToString();
+    }
+}
+```
+
+30) For the final text element, the progress to the next heal, we can set it up the same way we did the other two. Add a script component, and paste the following code into the script. Then drag the player from the scene hierarchy into the script component’s player value in the Inspector. (See image in step 26)  
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class RegenText : MonoBehaviour
+{
+    public Player player;
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        GetComponent<UnityEngine.UI.Text>().text = "\tRegen:" + player.regenProgress.ToString() + "/" + player.regenThreshold.ToString();
+    }
+}
+```
+
+31) Now that we have some displays for the scores, we need to implement a game controller to stop and start the game as needed. Create a new object called GameController. Add a script component to it, and double-click the script to open it. Paste the code below into the file, save it, and close it. Drag the GameController object into the game field in the Player object’s script component in the Inspector. (See and code image below)  
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class GameController : MonoBehaviour
+{
+    public GameObject gameOverCanvas;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        gameOverCanvas.SetActive(false);
+        Time.timeScale = 1;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void GameOver()
+    {
+        gameOverCanvas.SetActive(true);
+        Time.timeScale = 0;
+    }
+
+    public void Restart()
+    {
+        gameOverCanvas.SetActive(false);
+        SceneManager.LoadScene(0);
+    }
+}
+```
