@@ -31,10 +31,15 @@ Once you have Unity Version 2019.4.16f1, its accompanying Android Build Support 
 Now that we've got the project set up, let's add our background and move our camera.
 
 5) Lets first add our background. Grab the new Background1 asset and move it to the scene editor. (See image below)
+
 ![Step 5 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/scene-area.png)
+
     * Let’s add layers to our scene. Click on Sprite Renderer > Additional Settings > Sorting Layer > Add Sorting Layer. You should mimic the photo from below.  The game will first draw the Background, then Default layer, and then Foreground. Anything on a lower layer can, and will, be drawn over if another object on a higher layer overlaps with it. (See image below)
+
 ![Layers](https://github.com/matthewshan/Cyber-Run/blob/main/Images/layers.PNG)
+
     * Then, back at the sprite renderer, set the “Sorting Layer” to Background. In the future, you can also use the “Order in Layer” under the “Sorting Layer” option to define where the object shows up in the scene. (See image below)
+
 ![Additional Settings](https://github.com/matthewshan/Cyber-Run/blob/main/Images/addition-settings.png)
 
 6) Now go to the game tab, and resize it to 2960x1440 Landscape (2960x1440). This will account for the largest screen sizes. (See image below)
@@ -58,6 +63,7 @@ With our background in place, let's add the player. Remember that our asset for 
 ![Step 10 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/player-physics.png)
 
 11) Now we need to add some scripts for the player. Create a new script using the Add Component button, then edit the script by double clicking. Paste the below code into the script, save it and close it. Finally, set the velocity value to 5 in the script’s component window. Feel free to play around with this value to whatever you see fit. (See code and image below)
+
 ```c#
 using System.Collections;
 using System.Collections.Generic;
@@ -94,15 +100,19 @@ We now have a player able to jump a bit and fall with gravity, but that alone is
 
 12) First, we need to stop the player from going off the top or bottom of the screen. For this, we can add two edge collider components to the Background object. Place them along the top and bottom edges of the screen. *Since our player object has a rigidbody component already, simply creating these colliders is enough to make the top and bottom edges of the screen impassable to the player, so we do not need to make a script to control the interaction of the edge of screen colliders and the player. By choosing not to make any special behavior for the colliders at the top and bottom of the screen, the player will not take damage from hitting the ground, but for our purposes, that is fine. A player who tries to simply sit at the bottom of the screen will eventually be killed by the obstacles we are about to implement, regardless of whether or not contact with the ground hurts the player directly.*
 
-13) Next, let’s start creating our obstacles. To do so, it will be easiest to set up a building object first, then build the obstacle out of a pair of buildings.
+13) Next, let’s start creating our obstacles. 
 
-    * First, we need to set up a building. Drag the building asset into the scene editor. Select it, then in the Inspector, click to add an Edge Collider 2D component. This will create a line used for collision detection.
+    * First, we need to set up a building. Drag the building asset into the scene editor. Select it, then in the Inspector, click to add an Edge Collider 2D component. *This will create a line used for collision detection.* 
 
-    * Click and drag the ends of the lines to position them in the bottom left and right corners of the building, then click and drag points along the center of the line to create points in the path the edge follows. We want to match the building closely, but it is not critical to match every detail. Simply having the edge trace the main structure of the building’s left, top, and right side will do. *We do not need to worry about covering the bottom of the building with the collider, because the player will never touch the bottoms of the buildings anyway.* 
+    * Click and drag the ends of the lines to position them in the bottom left and right corners of the building, then click and drag points along the center of the line to create points in the path the edge follows. We want to match the building closely, but it is not critical to match every detail. 
 
-    * Next, at the top of the Inspector pane, select the Tags option and choose to add a new one. Name the new tag Enemy. This will be used later to manage collisions. 
+    * Simply having the edge trace the main structure of the building’s left, top, and right side will do. *We do not need to worry about covering the bottom of the building with the collider, because the player will never touch the bottoms of the buildings anyway.*    
 
-    * Finally, **make sure you check the Is Trigger box of the edge collider 2D component.** This will stop the buildings from acting like solid walls to the player, so they will be able to pass through if they take damage and survive.
+    * Next, at the top of the Inspector pane, select the Tags option and choose to add a new one. Name the new tag Enemy. This will be used later to manage collisions.    
+
+    * Finally, make sure you check the Is Trigger box of the edge collider 2D component (See image below). *This will stop the buildings from acting like solid walls to the player, so they will be able to pass through if they take damage and survive.* 
+
+![Step 13 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/building-edge-collider.png)
 
 14) Now that we have a building with a collider, we want to make a prefab object out of it. This will allow us to easily duplicate it later. To make the building into a prefab, simply click and drag the building object in the SampleScene’s hierarchy down to the assets window at the bottom of the screen. This will prompt you for a name and location to save the new prefab. We will call ours “building” and save it in the root of our assets folder, but you can choose any name and location you want.
 
