@@ -117,10 +117,11 @@ We now have a player able to jump a bit and fall with gravity, but that alone is
 ![Step 16 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/rotate-top-building.png)
 
 17) We’re almost done with the work of building the obstacle! Now we need a way to track that the player has passed by the obstacle. To implement this, we need to create another edge collider 2D object under the obstacle object. We’ll call this new collider “Gap”. Position the ends of the gap collider so that one end of the line is at the bottom right corner of the bottom building, and position the other end at the top right corner of the top building. This way, no matter where along the obstacle the player is, as they move past the obstacle, they will hit this Gap collider. Add a tag in the same way we did for the Building object. Call this one Score. Lastly, since we don’t want to stop the player when they hit our Gap collider, **make sure you check the Is Trigger box of the Gap collider.** (See images below)  
-![Step 17](https://github.com/matthewshan/Cyber-Run/blob/main/Images/Image/gap.PNG)  
+![Step 17](https://github.com/matthewshan/Cyber-Run/blob/main/Images/gap.PNG)  
 ![Step 17](https://github.com/matthewshan/Cyber-Run/blob/main/Images/obstacle-creation.PNG)
 
 18) Let's get the obstacles moving. Add a script to the Obstacle object using the Add Component button in the Inspector. Double-click the new script, and paste in the below code. This will allow the obstacles to move at a rate defined by the speed variable. Save the script and close it. **Make sure the transform position values of the obstacle are all set to 0, otherwise we’ll run into some weird spawning placement later.** *You can now press the Play button at the top of the screen and watch the obstacle move across the screen from left to right.* (See script and image below)
+
 ```c#
 using System.Collections;
 using System.Collections.Generic;
@@ -142,9 +143,14 @@ public class Obstacle : MonoBehaviour
     }
 }
 ```
+![Step 18](https://github.com/matthewshan/Cyber-Run/blob/main/Images/obstacle-script.png)
 
-19) *We’re finally done making our Obstacle! Now that we have it put together, we want to make a prefab of it. This will allow us to spawn them at will later on.* Click on the Obstacle in the scene hierarchy, drag it down to the Assets window, give it a name, and save it. We chose to name ours “Obstacle” and save it in the root of our Assets folder, but as with the Building prefab, you can name the obstacle whatever you want and save it wherever you want. 
-    * *For organization purposes, we recommend keeping all the prefabs we create in this tutorial in the same location.*
+
+19) *We’re finally done making our Obstacle! Now that we have it put together, we want to make a prefab of it. This will allow us to spawn them at will later on.* Click on the Obstacle in the scene hierarchy, drag it down to the Assets window, give it a name, and save it. We chose to name ours “Obstacle” and save it in the root of our Assets folder, but as with the Building prefab, you can name the obstacle whatever you want and save it wherever you want. (See image below)  
+![Step 19](https://github.com/matthewshan/Cyber-Run/blob/main/Images/obstacle-prefab.png)  
+*For organization purposes, we recommend keeping all the prefabs we create in this tutorial in the same location.*
+
+Note: Feel free to adjust the speed of the obstacles, which should appear as a value in the script component of the obstacle, to whatever you think is appropriate for the player to deal with. Remember that they will have to maneuver through many obstacles in succession, with limited warning on the location of the next gap, so don’t make them move too quickly, but we also want the player to have a challenge, so don’t make them move too slowly. It will be easier to judge what speed you want to use once we have obstacles spawning infinitely, so after we create our obstacle spawner, you may want to mess around with the speed value a bit to figure out what speed you think is appropriate. We will mention this again later, but just remember you can go back and adjust the speed later as you see fit.
 
 ### Adding Enemies
 We now have a basic, Flappy Bird-esque obstacle to throw at the player, but let’s make things more interesting by adding an enemy that spawns at random and moves up and down. Much of the process of making this will be similar to what we’ve seen before.
