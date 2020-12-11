@@ -252,7 +252,7 @@ public class ObstacleSpawner : MonoBehaviour
 ```  
 ![Step 20](https://github.com/matthewshan/Cyber-Run/blob/main/Images/obstacle-spawner-script.png)
 
-At this point, you can press the Play button to see it in action! We now have infinitely spawning obstacles that will move towards the player, but the ObstacleSpawner may have been positioned incorrectly, and the speeds of the obstacles or player may not be what you want them to be. Test different values for the speed of the obstacles and the spawn interval of the obstacle spawner until you find a combination of values you think is appropriate. If you feel the player is not jumping up as much as they should when you click, go ahead and adjust the Velocity value of the player.
+At this point, you can press the Play button to see the game in action! We now have infinitely spawning obstacles that will move towards the player, but there's some areas you may want to tweak. The ObstacleSpawner may have been positioned off-center, making obstacles spawn in bizarre locations, and the speeds of the obstacles or player may not be what you want them to be. Test different values for the speed of the obstacles and the spawn interval of the obstacle spawner until you find a combination of values you think is appropriate. If you feel the player is not jumping up as much as they should when you click, go ahead and adjust the Velocity value of the player.
 
 ### Implementing Health and Score Mechanics
 Now that we have the core objects of the game in place, we need to implement health for the player. This will involve making a scoreboard and health display to show health and points.
@@ -350,3 +350,8 @@ public class Player : MonoBehaviour
     }
 }
 ```
+
+25) Now we want to create a Canvas object to hold our UI information. Create the object, then set its render camera to the main camera. Under the Sorting Layers section, set the canvas to be in the foreground. This will keep the UI elements in front of our other game objects at all times, as they are all set to be the default layer below the foreground. (See image below)  
+![Step 25 - Canvas](https://github.com/matthewshan/Cyber-Run/blob/main/Images/canvas.png)
+
+26) Before we set up the text elements themselves, we need to choose a font for the text. For this, we have found a font on dafont.com. [This link](https://www.dafont.com/vcr-osd-mono.font) will take you to the page to download the font we have selected, but you can use any font you like in your game. Place it in your Assets folder, and drag it into the font window of each text element.
