@@ -39,10 +39,10 @@ Now that we've got the project set up, let's add our background and move our cam
     * Then, back at the sprite renderer, set the “Sorting Layer” to Background. In the future, you can also use the “Order in Layer” under the “Sorting Layer” option to define where the object shows up in the scene. (See image below)
 ![Additional Settings](https://github.com/matthewshan/Cyber-Run/blob/main/Images/addition-settings.png)
 
-6) Now go to the game tab, and resize it to 2960x1440 Landscape (2960x1440). This will account for the largest screen sizes. (See image below)
+6) Now go to the game tab, and resize it to 2960x1440 Landscape (2960x1440). This will account for the largest screen sizes. (See image below)  
 ![Step 6 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/aspect-game.PNG)
 
-7) Now, upscale the camera to fit with the newly added background. Stretch the image vertically past the camera a bit. This accounts for potential larger screen sizes. Also, make sure that the x/y scale of the image is above 1 each (You can change this in the Inspector Tab). This should be the same case for the Main Camera. (See image below)
+7) Now, upscale the camera to fit with the newly added background. Stretch the image vertically past the camera a bit. This accounts for potential larger screen sizes. Also, make sure that the x/y scale of the image is above 1 each (You can change this in the Inspector Tab). This should be the same case for the Main Camera. (See image below)  
 ![Step 7 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/resize-cam.png)
 
 
@@ -51,12 +51,10 @@ With our background in place, let's add the player. Remember that our asset for 
 
 8)  Let’s add some animation to our ship. Select all three ship assets by clicking the first one, then holding shift and clicking the third one to select all the assets between them. With all three selected, drag them into the scene editor. A window will appear asking you to save the animation. Name it “player animation” and save it. We decided to save it in a new folder called “Animations” off of our root Assets folder, but you can save it wherever you want.
 
-9) Now that we have our player ship, let’s scale it correctly. Select the ship(3) item from the hierarchy, and rename it to “player” to make sure you know what it is in the future. Then, in the Inspector window on the right, change the all three Scale values in the Transformation component to 0.35. This makes the ship small enough to fit through the gaps we have in mind. 
-
+9) Now that we have our player ship, let’s scale it correctly. Select the ship(3) item from the hierarchy, and rename it to “player” to make sure you know what it is in the future. Then, in the Inspector window on the right, change the all three Scale values in the Transformation component to 0.35. This makes the ship small enough to fit through the gaps we have in mind.  
 ![Step 9 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/downscale-player.png)
 
-10) With our player now appearing and animating, we need to make it able to experience physics. To do so, we can add two components to the player: a 2D rigid body and a capsule collider. Both can be added via the Add Component button on the Inspector. For the capsule collider, make sure to set the capsule to be horizontal. Rescale the gravity option on the rigid body to 1.0, and edit the collider to fit the ship as best as you can.  (See image below)
-
+10) With our player now appearing and animating, we need to make it able to experience physics. To do so, we can add two components to the player: a 2D rigid body and a capsule collider. Both can be added via the Add Component button on the Inspector. For the capsule collider, make sure to set the capsule to be horizontal. Rescale the gravity option on the rigid body to 1.0, and edit the collider to fit the ship as best as you can.  (See image below)  
 ![Step 10 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/player-physics.png)
 
 11) Now we need to add some scripts for the player. Create a new script using the Add Component button, then edit the script by double clicking. Paste the below code into the script, save it and close it. Finally, set the velocity value to 5 in the script’s component window. Feel free to play around with this value to whatever you see fit. (See code and image below)
@@ -107,11 +105,11 @@ We now have a player able to jump a bit and fall with gravity, but that alone is
 
     * Next, at the top of the Inspector pane, select the Tags option and choose to add a new one. Name the new tag Enemy. This will be used later to manage collisions.    
 
-    * Finally, make sure you check the Is Trigger box of the edge collider 2D component (See image below). *This will stop the buildings from acting like solid walls to the player, so they will be able to pass through if they take damage and survive.* 
-
+    * Finally, make sure you check the Is Trigger box of the edge collider 2D component (See image below). *This will stop the buildings from acting like solid walls to the player, so they will be able to pass through if they take damage and survive.*   
 ![Step 13 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/building-edge-collider.png)
 
-14) Now that we have a building with a collider, we want to make a prefab object out of it. This will allow us to easily duplicate it later. To make the building into a prefab, simply click and drag the building object in the SampleScene’s hierarchy down to the assets window at the bottom of the screen. This will prompt you for a name and location to save the new prefab. We will call ours “building” and save it in the root of our assets folder, but you can choose any name and location you want.
+14) Now that we have a building with a collider, we want to make a prefab object out of it. This will allow us to easily duplicate it later. To make the building into a prefab, simply click and drag the building object in the SampleScene’s hierarchy down to the assets window at the bottom of the screen. This will prompt you for a name and location to save the new prefab. We will call ours “building” and save it in the root of our assets folder, but you can choose any name and location you want. (See image below)  
+![Step 14 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/building-prefab.png)
 
 15) We now have a building object, but we want our obstacles to be pairs of buildings to mimic the pipe structure of Flappy Bird. Thankfully, with our new building prefab, creating this is quite easy. 
     * First create a new object called Obstacle. Under Hierarchy, right click the scene and select Create Empty. Set its transform position values to 0. Then, drag the building prefab from the Assets window into the obstacle object in the hierarchy window. Do this again. This will create two buildings linked under the same obstacle we can manipulate together. 
