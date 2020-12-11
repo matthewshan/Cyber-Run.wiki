@@ -203,7 +203,7 @@ public class Mine : MonoBehaviour
 
 *With our obstacles now created, we need to make infinite iterations of them to populate the endless game. No human is capable of creating that many obstacles. Luckily, we have technology! We can create an object to handle the work of spawning these obstacles for us.*  
 
-23) Create a new object called ObstacleSpawner. Drag the ObstacleSpawner in the scene editor to position it in the center of the rightmost edge of the screen. Add a script component to the ObstacleSpawner object using the Add Component button. Double-click the script to open it, and paste in the code below. The code has comments to help you understand what it does, but to summarize, it will spawn an obstacle at a random height every fixed amount of time. Save the script and close it. Finally, drag the Obstacle prefab into the Obstacle field in the script component in the Inspector and the Mine prefab into the Mine field. (See code and image below)
+23) Create a new object called ObstacleSpawner. Use the move tool to position the ObstacleSpawner object in the center of the rightmost edge of the screen. Add a script component to the ObstacleSpawner object using the Add Component button. Double-click the script to open it, and paste in the code below. The code has comments to help you understand what it does, but to summarize, it will spawn an obstacle at a random height every fixed amount of time, with a chance to create a mine to patrol in front of the obstacle at a random height. Save the script and close it. Finally, drag the Obstacle prefab into the Obstacle field in the script component in the Inspector and the Mine prefab into the Mine field. (See code and image below)
 ```c#
 using System.Collections;
 using System.Collections.Generic;
@@ -251,6 +251,5 @@ public class ObstacleSpawner : MonoBehaviour
     }
 }
 ```
-
 
 ![Move tool](https://github.com/matthewshan/Cyber-Run/blob/main/Images/move-tool.png)
