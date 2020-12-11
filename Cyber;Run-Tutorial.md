@@ -198,3 +198,59 @@ public class Mine : MonoBehaviour
 ```
 22) Now that our mine moves and animates, let’s make it hurt the player. We already set the tag correctly, so collisions between it and the player can hurt the player, but we don’t have the mine set up to detect collisions! To fix this, we simply need to add a component to the mine object called a Circle Collider 2D. This works for our mine because it is close to circular, so we are willing to accept a circle as its potential range of collisions, but if you are working with a differently-shaped item, you may want to browse the available collider options to find the one that works best for you. Remember, when in doubt, you can always sculpt an edge collider to fit the shape you want. With a collider component now on our mines, we need to **check the Is Trigger box**. This makes sure that collisions with the mines are treated as we want instead of like physical interactions. Finally, create a prefab out of this mine in the same way we did the Obstacles, by dragging the mine from the scene hierarchy down to the Assets folder and saving it. **Make sure the transform position values of the mine are all set to 0, otherwise we’ll run into some weird spawning placement later.** (See image below)  
 ![Step 22](https://github.com/matthewshan/Cyber-Run/blob/main/Images/mine-inspect.png)
+
+### Creating the Obstacle Spawner
+
+*With our obstacles now created, we need to make infinite iterations of them to populate the endless game. No human is capable of creating that many obstacles. Luckily, we have technology! We can create an object to handle the work of spawning these obstacles for us.*  
+
+23) Create a new object called ObstacleSpawner. Drag the ObstacleSpawner in the scene editor to position it in the center of the rightmost edge of the screen. Add a script component to the ObstacleSpawner object using the Add Component button. Double-click the script to open it, and paste in the code below. The code has comments to help you understand what it does, but to summarize, it will spawn an obstacle at a random height every fixed amount of time. Save the script and close it. Finally, drag the Obstacle prefab into the Obstacle field in the script component in the Inspector and the Mine prefab into the Mine field. (See code and image below)
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ObstacleSpawner : MonoBehaviour
+{
+    public GameObject obstacle;
+    public GameObject mine;
+    public float spawnInterval;    
+    public float heightVariance;
+
+    private float timer;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        timer = spawnInterval; // Initialize  the timer
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (timer > spawnInterval) // Check if the timer has reached the specified spawnInterval
+        {
+            var heightObstacle = new Vector3(0, Random.Range(-heightVariance, heightVariance), 0); // Get a random height to spawn at
+
+            GameObject newObstacle = Instantiate(obstacle); //Creates a new obstacle
+            newObstacle.transform.position = transform.position + heightObstacle;
+            Destroy(newObstacle, 15); //Destroy the new obstacle after 10 seconds
+
+            // 50% change to spawn a mine in front of the obstacle
+            if (Random.Range(0.0f, 1.0f) < .5)
+            {
+                var heightMine = new Vector3(0, Random.Range(-heightVariance / 2, heightVariance / 2), 0); // Get a random height to spawn at
+                GameObject newMine = Instantiate(mine);
+                newMine.transform.position = transform.position + heightObstacle + heightMine + new Vector3(-5.5f, 0, 0);
+                Destroy(newMine, 15); //Destroy the new obstacle after 10 seconds
+            }
+            
+            timer = 0; //Reset the timer to zero
+        }
+
+        timer += Time.deltaTime; //Add to the timer the amount of passed time
+    }
+}
+```
+
+
+![Move tool](https://github.com/matthewshan/Cyber-Run/blob/main/Images/move-tool.png)
