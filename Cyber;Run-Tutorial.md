@@ -35,7 +35,7 @@ Now that we've got the project set up, let's add our background and move our cam
     * Let’s add layers to our scene. Click on Sprite Renderer > Additional Settings > Sorting Layer > Add Sorting Layer. You should mimic the photo from below.  The game will first draw the Background, then Default layer, and then Foreground. Anything on a lower layer can, and will, be drawn over if another object on a higher layer overlaps with it.
 ![Layers](https://github.com/matthewshan/Cyber-Run/blob/main/Images/layers.PNG)
     * Then, back at the sprite renderer, set the “Sorting Layer” to Background. In the future, you can also use the “Order in Layer” under the “Sorting Layer” option to define where the object shows up in the scene. (See images below)
-![Additional Settings](https://github.com/matthewshan/Cyber-Run/blob/main/Images/additional-settings.png)
+![Additional Settings](https://github.com/matthewshan/Cyber-Run/blob/main/Images/addition-settings.png)
 6) Now go to the game tab, and resize it to 2960x1440 Landscape (2960x1440). This will account for the largest screen sizes
 
 7) Now, upscale the camera to fit with the newly added background. Stretch the image vertically past the camera a bit. This accounts for potential larger screen sizes. Also, make sure that the x/y scale of the image is above 1 each (You can change this in the Inspector Tab). This should be the same case for the Main Camera
