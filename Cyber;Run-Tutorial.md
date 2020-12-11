@@ -252,6 +252,8 @@ public class ObstacleSpawner : MonoBehaviour
 ```  
 ![Step 20](https://github.com/matthewshan/Cyber-Run/blob/main/Images/obstacle-spawner-script.png)
 
+At this point, you can press the Play button to see it in action! We now have infinitely spawning obstacles that will move towards the player, but the ObstacleSpawner may have been positioned incorrectly, and the speeds of the obstacles or player may not be what you want them to be. Test different values for the speed of the obstacles and the spawn interval of the obstacle spawner until you find a combination of values you think is appropriate. If you feel the player is not jumping up as much as they should when you click, go ahead and adjust the Velocity value of the player.
+
 ### Implementing Health and Score Mechanics
 Now that we have the core objects of the game in place, we need to implement health for the player. This will involve making a scoreboard and health display to show health and points.
 
