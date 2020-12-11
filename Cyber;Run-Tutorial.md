@@ -1,5 +1,5 @@
 ## Overview
-For this Android programming tutorial, we will be learning how to create a game for an Android device using Unity and importing it into Android Studio. We will first create the game in Unity, then import the finished product into Android Studio for deployment. The steps in this tutorial can apply to any game you may choose to make in Unity, but for our purposes, we will be creating a variation of Flappy Bird we will call Cyber Run. 
+For this Android programming tutorial, we will be learning how to create a game for an Android device using Unity and importing it into Android Studio. We will first create the game in Unity, then import the finished product into Android Studio for deployment. The steps in this tutorial can apply to any game you may choose to make in Unity, but for our purposes, we will be creating a variation of Flappy Bird we will call Cyber;Run. 
 
 Our Cyber Run game will differ from Flappy Bird in two main ways. First, we will have a lives system. Any time the player bumps into an obstacle, they will lose 1 life, but be able to continue playing so long as they have at least 1 life left. After passing through 10 obstacle sets safely, the player will regain 1 life, up to the starting life count of 3. Each time they gain health this way, the number of obstacle sets the player needs to pass through safely in order to regain health will increase by 5. This change will make it easier to get a high score, while rewarding consistent, skilled play by allowing the player to continue longer. It also allows the player to make some mistakes without instantly losing all their points. Second, unlike the original Flappy Bird, we will implement our game in a landscape format. This makes it easier to see obstacles coming and navigate a path, making the game easier overall.
 
@@ -20,7 +20,7 @@ Once you have Unity Version 2019.4.16f1, its accompanying Android Build Support 
 ### Creating the Project
 1) Select New project
 
-2) Selected 2D. Then give your project the desired name and saved location 
+2) Selected 2D. Then give your project the desired name and saved location. *Do not include a semicolon in the project name! This will cause problems when we try to build it later on.*
 
 3) You will now see a blank screen. First, let’s change the project type to Android. Go to File→ Build Settings. Click on the Android symbol under the Platforms window, then click the Switch Platform button. A loading bar will appear as the project switches over. Wait for it to finish. This may take around 5 minutes.
 
@@ -33,9 +33,9 @@ Now that we've got the project set up, let's add our background and move our cam
 5) Lets first add our background. Grab the new Background1 asset and move it to the scene editor. 
 ![Step 5 Image](https://github.com/matthewshan/Cyber-Run/tree/main/Images/scene-area.png)
     * Let’s add layers to our scene. Click on Sprite Renderer > Additional Settings > Sorting Layer > Add Sorting Layer. You should mimic the photo from below.  The game will first draw the Background, then Default layer, and then Foreground. Anything on a lower layer can, and will, be drawn over if another object on a higher layer overlaps with it.
-![Layers](https://github.com/matthewshan/Cyber-Run/tree/main/Imageslayers.png)
+![Layers](Images/layers.png)
     * Then, back at the sprite renderer, set the “Sorting Layer” to Background. In the future, you can also use the “Order in Layer” under the “Sorting Layer” option to define where the object shows up in the scene. (See images below)
-![Additional Settings](https://github.com/matthewshan/Cyber-Run/tree/main/Imagesadditional-settings.png)
+![Additional Settings](/Images/additional-settings.png)
 6) Now go to the game tab, and resize it to 2960x1440 Landscape (2960x1440). This will account for the largest screen sizes
 
 7) Now, upscale the camera to fit with the newly added background. Stretch the image vertically past the camera a bit. This accounts for potential larger screen sizes. Also, make sure that the x/y scale of the image is above 1 each (You can change this in the Inspector Tab). This should be the same case for the Main Camera
