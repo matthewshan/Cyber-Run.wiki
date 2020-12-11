@@ -509,3 +509,30 @@ public class GameOverScript : MonoBehaviour
 We now have the game just about finished! We can move, dodge obstacles, heal by dodging obstacles consistently, and when we run out of health, a game over screen is shown and the player can click to continue. Next, we'll put in one more finishing touch of polish: music.
 
 ### Adding Music
+Our game is now functional, but it's completely silent. Let's add some music to make things more interesting.
+
+35) Let’s add some background music. The music you use can come from anywhere (assuming you have the rights to use the song), but we have chosen to use Electron by Teknoaxe, which was available to download for free. To add music, create a new Audio Source object. Drag the file for the song you want to use into the component, set it to loop, and adjust the volume as needed. Depending on the permissions of the song you have chosen, it may be wise to credit the artist directly in your game. We have decided to do this with another text element on our canvas, created in the same way as the others, with the text “Now Playing: Electron by teknoaxe.”  
+![Step 35 - Audio](https://github.com/matthewshan/Cyber-Run/blob/main/Images/audio.png)  
+![Step 35 - Credit](https://github.com/matthewshan/Cyber-Run/blob/main/Images/credit.png)  
+
+Congratulations! Your game is now done! All we need to do is build it for Android devices, but there's a couple things we want to do first to help our game's display adapt to being on a mobile device.
+
+### Configuring for Mobile Devices
+
+36) Let's start by stretching out the background image horizontally. This will help it accommodate phones with larger screens by ensuring our background image covers the full length of the screen.
+
+37) Next, we need to set the canvas to scale with the size of the screen. Select both our canvases, and in the canvas scaler portion of the Inspector, select the UI Scale Mode “Scale with Screen Size”. Set Screen Match Mode to “Match Width Or Height”, and set the ratio to 0.5, as shown below. We recommend you play around with your canvas items to get it just right again. (See image below)  
+![Step 37 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/ canvas-stretch.png)
+
+38) Since we’ve designed the game in a landscape format, we want to prevent the game from being forced into portrait mode. We can accomplish this by setting the default orientation to Landscape Right. This is done as we build the project. Click on the File menu > select Build Settings > Player Settings button, Under Player, look for the Resolution and Presentation pane. Expand it, then set the default orientation to Landscape Right. (See image below)  
+![Step 38 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/mobile-settings.png)
+
+39) Let’s add an icon for our game to represent it on a mobile device's home screen. From our Player Settings, find the Icon pane, expand it, click on the Adaptive Icon, and drop in the images you’d like to use as an icon. You’ll need to select one for both the foreground and background. (See image below)  
+![Step 39 Images](https://github.com/matthewshan/Cyber-Run/blob/main/Images/icon-step.png)
+
+That's it for Unity! All we need to do now is build the project and run it!
+
+### Building the Project
+
+40) Finally, to build the project, exit the Player Settings window, returning to the Build Settings window. Make sure Android is selected on the right side, and click Build. This will open a prompt for you to save an .apk file. This is the file we use to run the app. Save it wherever you want and give it a name. We decided to call ours “Cyber Run”, but any name will work. Once this file is built, just open it, either with Android Studio or by transferring it to your Android device. This will let you run the game you’ve made. (See image below)  
+![Step 40](https://github.com/matthewshan/Cyber-Run/blob/main/Images/build.png)
