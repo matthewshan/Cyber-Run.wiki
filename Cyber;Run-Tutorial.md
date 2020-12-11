@@ -429,7 +429,7 @@ public class RegenText : MonoBehaviour
 }
 ```
 
-31) Now that we have some displays for the scores, we need to implement a game controller to stop and start the game as needed. Create a new object called GameController. Add a script component to it, and double-click the script to open it. Paste the code below into the file, save it, and close it. Drag the GameController object into the game field in the Player object’s script component in the Inspector. (See and code image below)  
+31) Now that we have some displays for the scores, we need to implement a game controller to stop and start the game as needed. Create a new object called GameController. Add a script component to it, and double-click the script to open it. Paste the code below into the file, save it, and close it. Drag the GameController object into the game field in the Player object’s script component in the Inspector. (See code and image below)  
 ```c#
 using System.Collections;
 using System.Collections.Generic;
@@ -466,3 +466,46 @@ public class GameController : MonoBehaviour
     }
 }
 ```
+
+![Step 31 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/controller-to-player.png)
+
+32) Let’s create the Game Over screen. This will be another canvas. Create the object and name it GameOverCanvas. Set its render camera to the main camera. Under the Sorting Layers section, set the canvas to be in the foreground. Add a script component, and paste the following code into the script. We also need to provide this canvas to the game controller we created in the previous step. Select the GameController object, then drag the GameOverCanvas from the scene hierarchy to the GameOverCanvas field in the Script section of the Inspector window. (See images and code below)  
+![Step 32](https://github.com/matthewshan/Cyber-Run/blob/main/Images/GameOverCanvas.png)
+
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class GameOverScript : MonoBehaviour
+{
+
+    public GameController game;
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0)) // Left Click
+        {
+            game.Restart();
+        }
+    }
+}
+```
+
+![Canvas to Controller](https://github.com/matthewshan/Cyber-Run/blob/main/Images/GameOverCanvas-to-controller.png)
+
+33) Add a UI Text Element to the GameOverCanvas. Name it GameOverText. Center it on the screen. Drag the font we downloaded earlier into the Font section, and make the text size large enough to fill most of the screen. Set its text to Game Over in the Inspector. No script is needed for this text element. (See image under step 34)
+
+
+34) Add a UI Text Element to the GameOverCanvas. Name it ContinueText. Center it on the screen, just below our GameOverText element. Drag the font we downloaded earlier into the Font section. Set its text to ![Tap to Continue] in the Inspector. No script is needed for this text element. (See image under step 34)  
+![Step 33 - 34](https://github.com/matthewshan/Cyber-Run/blob/main/Images/GameOverCanvas-scene.png)
+
+We now have the game just about finished! We can move, dodge obstacles, heal by dodging obstacles consistently, and when we run out of health, a game over screen is shown and the player can click to continue. Next, we'll put in one more finishing touch of polish: music.
+
+### Adding Music
