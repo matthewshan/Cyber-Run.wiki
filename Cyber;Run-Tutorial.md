@@ -202,7 +202,7 @@ public class Mine : MonoBehaviour
 ### Creating the Obstacle Spawner
 With our obstacles now created, we need to make infinite iterations of them to populate the endless game. No human is capable of creating that many obstacles. Luckily, we have technology! We can create an object to handle the work of spawning these obstacles for us.
 
-23) Create a new object called ObstacleSpawner. Use the move tool to position the ObstacleSpawner object in the center of the rightmost edge of the screen. Add a script component to the ObstacleSpawner object using the Add Component button. Double-click the script to open it, and paste in the code below. The code has comments to help you understand what it does, but to summarize, it will spawn an obstacle at a random height every fixed amount of time, with a chance to create a mine to patrol in front of the obstacle at a random height. Save the script and close it. Finally, drag the Obstacle prefab into the Obstacle field in the script component in the Inspector and the Mine prefab into the Mine field. (See code below)
+23) Create a new object called ObstacleSpawner. Use the move tool to position the ObstacleSpawner object in the center of the rightmost edge of the screen. Add a script component to the ObstacleSpawner object using the Add Component button. Double-click the script to open it, and paste in the code below. The code has comments to help you understand what it does, but to summarize, it will spawn an obstacle at a random height every fixed amount of time, with a chance to create a mine to patrol in front of the obstacle at a random height. Save the script and close it. Finally, drag the Obstacle prefab into the Obstacle field in the script component in the Inspector and the Mine prefab into the Mine field. (See code and image below)
 ```c#
 using System.Collections;
 using System.Collections.Generic;
@@ -247,6 +247,104 @@ public class ObstacleSpawner : MonoBehaviour
         }
 
         timer += Time.deltaTime; //Add to the timer the amount of passed time
+    }
+}
+```  
+![Step 20](https://github.com/matthewshan/Cyber-Run/blob/main/Images/obstacle-spawner-script.png)
+
+### Implementing Health and Score Mechanics
+Now that we have the core objects of the game in place, we need to implement health for the player. This will involve making a scoreboard and health display to show health and points.
+
+24) Let's start by setting up our player object to handle the health and score additions. Reopen the player script from earlier, and paste in the following code for the entire file. It has some comments to explain what it does, but in summary, it adds a health variable for later use and makes the player flash when they are hit. It also implements elements needed for moving to a game over display and resetting the game when the player dies. Since we have not implemented those yet, DO NOT try to run the game until we complete those. It will not work. (See code below)  
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    // Physics and Game
+    public float velocity;
+    public GameController game;
+    private Rigidbody2D playerBody;
+    
+    // Health Mechanics
+    public int health;
+    public int invulnerableTime;
+    private float invulTimer = 0;
+    private double transparentIndex = 0;
+
+    // Regen Mechanics
+    public int regenThreshold = 10;
+    public int regenProgress = 0; 
+
+    //Score Mechanics
+    public int score;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        score = 0;
+        playerBody = GetComponent<Rigidbody2D>(); //Get the player's body
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0)) // Left Click
+        {
+            playerBody.velocity = Vector2.up * velocity; //Go up by the given velocity
+        }
+
+        // Check to see if we are currently invulenerable 
+        if (invulTimer > 0)
+        {
+            invulTimer -= Time.deltaTime;
+
+            // Transparent blink code. Basically update every .2 seconds.
+            transparentIndex = (transparentIndex + Time.deltaTime) % .4;
+
+            // Check if the invul timer is done and resets variables if so
+            if (invulTimer < 0) 
+            {
+                invulTimer = 0;
+                transparentIndex = 0;
+            }
+
+            // Updates the object's transparency
+            GetComponent<Renderer>().material.color = new Color(1.0f, 1.0f, 1.0f, transparentIndex < .2 ? 1.0f : 0.5f);
+        }
+
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        // If enemy, decrement health and start the invul timer
+        if (collision.gameObject.tag == "Enemy" && invulTimer == 0)
+        {
+            health--;
+            if (health <= 0)
+                game.GameOver();
+
+            regenProgress = 0;
+
+            invulTimer = invulnerableTime;
+        }
+
+        // If gap, increase the score
+        if (collision.gameObject.tag == "Score" && invulTimer == 0)
+        {
+            score++;
+
+            // Used for regen rules
+            regenProgress++;
+            if (regenProgress >= regenThreshold)
+            {
+                health++;
+                regenProgress = 0;
+                regenThreshold += 5;
+            }
+        }
     }
 }
 ```
