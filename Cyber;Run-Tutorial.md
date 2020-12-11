@@ -255,7 +255,7 @@ public class ObstacleSpawner : MonoBehaviour
 ### Implementing Health and Score Mechanics
 Now that we have the core objects of the game in place, we need to implement health for the player. This will involve making a scoreboard and health display to show health and points.
 
-24) Let's start by setting up our player object to handle the health and score additions. Reopen the player script from earlier, and paste in the following code for the entire file. It has some comments to explain what it does, but in summary, it adds a health variable for later use and makes the player flash when they are hit. It also implements elements needed for moving to a game over display and resetting the game when the player dies. Since we have not implemented those yet, DO NOT try to run the game until we complete those. It will not work. (See code below)  
+24) Let's start by setting up our player object to handle the health and score additions. Reopen the player script from earlier, and paste in the following code for the entire file. It has some comments to explain what it does, but in summary, it adds a health variable for later use and makes the player flash when they are hit. It also implements elements needed for moving to a game over display and resetting the game when the player dies. Since we have not implemented those yet, **DO NOT try to run the game** until we complete those. **It will not work.** (See code below)  
 ```c#
 using System.Collections;
 using System.Collections.Generic;
