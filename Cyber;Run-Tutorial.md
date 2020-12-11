@@ -522,7 +522,7 @@ Congratulations! Your game is now done! All we need to do is build it for Androi
 36) Let's start by stretching out the background image horizontally. This will help it accommodate phones with larger screens by ensuring our background image covers the full length of the screen.
 
 37) Next, we need to set the canvas to scale with the size of the screen. Select both our canvases, and in the canvas scaler portion of the Inspector, select the UI Scale Mode “Scale with Screen Size”. Set Screen Match Mode to “Match Width Or Height”, and set the ratio to 0.5, as shown below. We recommend you play around with your canvas items to get it just right again. (See image below)  
-![Step 37 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/ canvas-stretch.png)
+![Step 37 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/canvas-stretch.png)
 
 38) Since we’ve designed the game in a landscape format, we want to prevent the game from being forced into portrait mode. We can accomplish this by setting the default orientation to Landscape Right. This is done as we build the project. Click on the File menu > select Build Settings > Player Settings button, Under Player, look for the Resolution and Presentation pane. Expand it, then set the default orientation to Landscape Right. (See image below)  
 ![Step 38 Image](https://github.com/matthewshan/Cyber-Run/blob/main/Images/mobile-settings.png)
